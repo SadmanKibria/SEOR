@@ -1,5 +1,19 @@
 # SEOR – Contemporary Jewellery E-commerce Platform
 
+[![CI](https://github.com/SadmanKibria/SEOR/actions/workflows/ci.yml/badge.svg)](https://github.com/SadmanKibria/SEOR/actions/workflows/ci.yml)
+
+The screenshots below show both the customer journey and the order-management tools. The storefront and admin share a product and order model, while the payment and email integrations are called from server-side code.
+
+```mermaid
+flowchart LR
+  Storefront --> Checkout
+  Checkout --> Payments[Stripe]
+  Checkout --> Orders[Order records]
+  Admin --> Orders
+  Orders --> Database[(PostgreSQL via Prisma)]
+  Checkout --> Email[Resend]
+```
+
 ## Table of Contents
 
 - [Project Overview](#project-overview)
